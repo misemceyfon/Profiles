@@ -1,0 +1,118 @@
+{
+  "schema": 2,
+  "profile_id": "plug-plug-r4",
+  "unique_name": "Plug.Plug",
+  "revision": 4,
+  "display": {
+    "group": "Plug",
+    "vendor": "Plug",
+    "model": "Plug",
+    "name": "Plug",
+    "totem": "plug"
+  },
+  "transport": {
+    "type": "btmesh",
+    "cid": "0x0AA5",
+    "pid": "0x0001",
+    "vid": "0x0001",
+    "provision": {
+      "bearer": "PB-GATT",
+      "oob": "none",
+      "then": "configure through the gateway as proxy (plug proxy is off)"
+    },
+    "beacon_match": {
+      "name_prefix": "Plug"
+    },
+    "features": {
+      "relay": true,
+      "friend": false,
+      "proxy": false,
+      "low_power": false
+    }
+  },
+  "mesh": {
+    "default_ttl": 7,
+    "elements": [
+      {
+        "index": 0,
+        "models": [
+          {
+            "id": "0x0000",
+            "bind": "n",
+            "name": "Configuration Server"
+          },
+          {
+            "id": "0x0002",
+            "bind": "y",
+            "name": "Health Server"
+          },
+          {
+            "id": "0x1000",
+            "name": "Generic OnOff Server",
+            "bind": "y",
+            "publish": {
+              "to": "gateway",
+              "period_ms": 0,
+              "ttl": 7,
+              "retransmit": [
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "id": "0x01A80000",
+            "name": "Vendor model (company 0x01A8)",
+            "bind": "y",
+            "publish": {
+              "to": "gateway",
+              "period_ms": 0,
+              "ttl": 7,
+              "retransmit": [
+                0,
+                0
+              ]
+            },
+            "subscribe": [
+              "0xCFFF"
+            ]
+          }
+        ]
+      }
+    ],
+    "after_provision": [
+      "composition_get",
+      "appkey_add",
+      "bind",
+      "relay_on",
+      "publish_to_gateway"
+    ]
+  },
+  "vendor": {
+    "company": "0x01A8",
+    "opcodes": {
+      "get": "D0A801",
+      "set": "D1A801",
+      "set_unack": "D2A801",
+      "status": "D3A801",
+      "indication": "D4A801",
+      "confirmation": "D5A801"
+    }
+  },
+  "fields": [
+    {
+      "name": "power",
+      "type": "Boolean",
+      "wire": {
+        "n": "sta_mo",
+        "e": 0
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "SET_ON",
+      "model": "0x1000"
+    }
+  ]
+}
