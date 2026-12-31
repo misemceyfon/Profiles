@@ -2,7 +2,7 @@
   "schema": 2,
   "profile_id": "bn-link-plug-r2",
   "unique_name": "Plug.BN-LINK.Plug",
-  "revision": 2,
+  "revision": 3,
   "display": {
     "group": "Plug",
     "vendor": "BN-LINK",
@@ -72,7 +72,10 @@
                 0,
                 0
               ]
-            }
+            },
+            "subscribe": [
+              "0xCFFF"
+            ]
           }
         ]
       }
